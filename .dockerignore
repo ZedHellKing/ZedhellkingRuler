@@ -1,0 +1,55 @@
+# Everything is excluded by default, then required sources are re-included.
+**
+!Dockerfile
+!pyproject.toml
+!hatch_build.py
+!LICENSE
+!README.md
+!README_EN.md
+!CHANGELOG.md
+!zedhellking_dashboard.py
+
+# Python sources: the library packages plus the dashboard API/frontend.
+!src/
+src/**
+!src/_core/
+!src/_core/**
+!src/_features/
+!src/_features/**
+!src/_messaging/
+!src/_messaging/**
+!src/dashboard/
+!src/dashboard/**
+
+# Go bridge sources (meta is cloned inside the Dockerfile bridge-build stage).
+!bridge-e2ee/
+!bridge-e2ee/**
+
+# Scripts needed by the python build stage.
+!scripts/
+scripts/**
+!scripts/sync_canonical_package.py
+
+# Templates needed by the python build stage.
+!package_templates/
+package_templates/**
+!package_templates/__init__.py
+!package_templates/cli.py
+!package_templates/_starter.py
+!package_templates/webhook.py
+!package_templates/py.typed
+
+# Never ship secrets or local state into the image.
+**/.git
+**/.git/**
+**/.env
+**/.env.*
+**/.state
+**/.state/**
+**/__pycache__
+**/*.py[cod]
+**/config.json
+**/*.key
+**/*.pem
+account.json
+bot_config.json

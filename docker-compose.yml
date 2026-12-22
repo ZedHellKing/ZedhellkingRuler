@@ -1,0 +1,26 @@
+services:
+  bot:
+    build: .
+    init: true
+    read_only: true
+    restart: "on-failure:5"
+    environment:
+      FB_CHAT_JID: ${FB_CHAT_JID:-}
+      FB_HTTP_PROXY: ${FB_HTTP_PROXY:-}
+      DASHBOARD_PASSWORD: ${DASHBOARD_PASSWORD:-}
+      COOKIE_ENCRYPTION_KEY: ${COOKIE_ENCRYPTION_KEY:-}
+      ADMIN_USERNAME: ${ADMIN_USERNAME:-admin}
+      SESSION_TTL_HOURS: ${SESSION_TTL_HOURS:-8}
+      SUPABASE_URL: ${SUPABASE_URL:-}
+      SUPABASE_SERVICE_ROLE_KEY: ${SUPABASE_SERVICE_ROLE_KEY:-}
+    ports:
+      - "8080:8080"
+    tmpfs:
+      - /tmp
+    volumes:
+      - fbchat-session:/app/.state
+      - fbchat-keys:/app/.config
+
+volumes:
+  fbchat-session:
+  fbchat-keys:
